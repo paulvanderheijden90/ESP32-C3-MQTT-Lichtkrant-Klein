@@ -44,21 +44,17 @@ Pin 5 en 6 zijn ook van het scherm (I²C), pin 8 is de blauwe led en pin 9 de BO
 
 ## Extern scherm
 
-Een scherm van 0,96 inch (SSD1306) of 1,3 inch (SH1106) met 4 pinnen (I²C) past op `SCHERM`: met een kabel of direct op de print. Het gebruikt pin 5 en 6, dezelfde als het schermpje van de C3. Je offert dus geen pinnen op. Het bordje ziet zelf welk scherm erop zit. Zitten ze er allebei, dan werken ze allebei.
+Een scherm van 0,96 inch (SSD1306, 4 pinnen, I²C) past direct op `SCHERM` en **valt helemaal binnen de print**. De 4 witte hoekjes geven de plek aan (27,3 × 27,8 mm). Het hangt boven lage onderdelen, los van de C3 en de andere modules.
 
-**`SCHERM` heeft 2 rijen. Soldeer er maar 1:** kijk wat er op jouw scherm staat.
+> **Op je scherm moet van links naar rechts `GND VCC SCL SDA` staan.** Staat er iets anders, gebruik dan draden en verbind naam met naam. Anders zijn plus en min omgedraaid en gaat het scherm stuk.
 
-| Op je scherm | Rij |
-| --- | --- |
-| `GND VCC SCL SDA` | boven |
-| `VCC GND SCL SDA` | onder |
+1. Soldeer een female header van 4 pinnen op `SCHERM`.
+2. Laat Q1 en Q2 hoogstens 8 mm boven de print uitsteken: ze zitten onder het scherm.
+3. Steek het scherm erop, met de pinnen boven. Ondersteun de onderkant met een stukje schuim of dubbelzijdig tape, zodat het geen soldeerpunten raakt.
 
-> **Verkeerde rij = plus en min omgedraaid.** Dan gaat het scherm stuk.
-
-- **Direct erop:** soldeer een female header van 4 pinnen. Het scherm steekt tot 0,5 cm (0,96 inch) of ongeveer 1 cm (1,3 inch) buiten de onderrand van de print. Zet het op hoogte vast, zodat het geen soldeerpunten raakt.
-- **Met kabel:** soldeer 4 male pinnen en verbind elke pin met dezelfde naam op het scherm. Houd de kabel kort, hoogstens ongeveer 20 cm.
+- Het gebruikt pin 5 en 6, dezelfde als het schermpje van de C3. Je offert dus geen pinnen op. Het bordje ziet zelf welk scherm erop zit, en allebei tegelijk kan ook.
+- **Een ander scherm, bijvoorbeeld 1,3 inch (SH1106):** past niet direct op de print. Verbind het met draden van hoogstens ongeveer 20 cm en zet `SCHERM_EXTERN` op `3` in `config.h`.
 - **Zelf bedraden, bijvoorbeeld op `EXTRA PINNEN`:** `SCL` van het scherm op pin **5** en `SDA` op pin **6**. Dat is gekruist ten opzichte van het schermpje van de C3, en daardoor storen ze elkaar niet.
-- 0,96 inch werkt meteen. Heb je 1,3 inch, zet dan `SCHERM_EXTERN` op `3` in `config.h`.
 - De kastjes hebben geen venster voor een extern scherm.
 
 ## Solderen
