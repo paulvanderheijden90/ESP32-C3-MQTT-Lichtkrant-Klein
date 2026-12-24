@@ -34,7 +34,7 @@ GETAL(scrollMs,   MATRIX_SCROLL_MS, 10, 200)
 GETAL(helder,     MATRIX_HELDER,    0, 15)
 GETAL(herhalen,   MELDING_HERHALEN, 0, 1)
 GETAL(minuten,    MELDING_MINUTEN,  0, 60)
-const int scherm = 1, naad = 0;  // altijd het schermpje van de C3, en geen ruimte tussen de blokjes
+const int naad = 0;              // geen ruimte tussen de blokjes
 
 #include "lichtkrant.h"
 

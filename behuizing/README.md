@@ -1,6 +1,6 @@
 # Behuizing
 
-Twee dingen om te 3D-printen: de [lichtkrant](#lichtkrant) en een [kastje voor print v3](#kastje-voor-print-v3).
+Twee dingen om te 3D-printen: de [lichtkrant](#lichtkrant) en een [kastje voor print v1.0](#kastje-voor-print-v10).
 
 > **Deze versie is nog niet geprint.** De maten zijn alleen in het model gecontroleerd. Print eerst `lichtkrant_part1` en pas een module.
 
@@ -45,7 +45,7 @@ Een module eruit halen: duw de haakjes van achter met een schroevendraaier naar 
 
 Open `lichtkrant_frame.scad` in [OpenSCAD](https://openscad.org). Meet vooral de dikte van je modules na (`mod_h`, standaard 12 mm), anders klikken ze niet goed. De ruimte voor draden is `wire_gap`.
 
-# Kastje voor print v3
+# Kastje voor print v1.0
 
 Voor de [print met ESP32 en relais](../print/README.md). De print ligt 5 mm boven de bodem. Buitenmaat 107 × 96 mm, met oren 136 mm breed. Er zijn 2 uitvoeringen:
 

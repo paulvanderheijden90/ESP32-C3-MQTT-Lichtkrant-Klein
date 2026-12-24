@@ -51,7 +51,8 @@ De Pi bepaalt dit per soort melding, met het lijstje `DOEN` in `config.py` op de
 | LED 1, via 220 Ω | ESP, korte poot aan GND | GPIO 1 |
 | LED 2, via 220 Ω | ESP, korte poot aan GND | GPIO 20 (`RX`) |
 | LDR | tussen 3V3 en GPIO 3, met 10 kΩ van GPIO 3 naar GND | GPIO 3 |
-| OLED | zit op het bordje | GPIO 5 (SDA), 6 (SCL) |
+| Schermpje van de C3 | zit op het bordje | GPIO 5 (SDA), 6 (SCL) |
+| Extern scherm, naar keuze | ESP, gekruist | GPIO 5 (**SCL**), 6 (**SDA**) |
 
 - Voeding: 5V, minstens 3 A. Voed de MAX en het relais nooit via de ESP. Verbind alle GND's met elkaar.
 - Haal de 5V los, of met de print jumper JP1, voordat je USB insteekt.
@@ -95,4 +96,6 @@ Naast die in [verbinding.md](verbinding.md):
 | `matrix`: links staat geen 1 | `MATRIX_MODULES` klopt niet |
 | Tekst op zijn kop | zet `MATRIX_OMGEKEERD` op `1` |
 | Blokjes vallen uit of flikkeren | voeding te zwak, of GND niet doorverbonden |
+| Extern scherm blijft zwart | klopt de rij op de print? Bij zelf bedraden: `SCL` op pin 5, `SDA` op pin 6. Het logboek zegt bij het starten `extern scherm gevonden` |
+| Extern scherm: sneeuw of een rare rand | zet `SCHERM_EXTERN` op `2` (0,96 inch) of `3` (1,3 inch) |
 | `geen OLED gevonden` | normaal bij een bordje zonder scherm, de rest werkt door |

@@ -14,7 +14,7 @@ Kleine P2000-lichtkrant met MAX7219-modules op een ESP32-C3 met 0,42"-OLED. Krij
 | --- | --- |
 | Verbinding: wifi, MQTT, ntfy, leds en storingen | [docs/verbinding.md](docs/verbinding.md) |
 | Product: aansluiten, instellen en opdrachten | [docs/product.md](docs/product.md) |
-| Print v3: solderen en bestellen | [print/](print/README.md) |
+| Print v1.0: solderen en bestellen | [print/](print/README.md) |
 | 3D-geprinte lijst en kastje | [behuizing/](behuizing/README.md) |
 | Uitleg op 1 A4, om op te hangen | [handleiding-kazerne.pdf](docs/handleiding-kazerne.pdf) |
 | Wijzigingen | [CHANGELOG.md](CHANGELOG.md) |

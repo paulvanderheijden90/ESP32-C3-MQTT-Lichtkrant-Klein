@@ -14,3 +14,4 @@ K104K15X7RF5TH5,Vishay,1,C2,Ceramic capacitor 100nF 50V pitch 5mm THT
 61300811821,Wurth Elektronik,2,"J1,J2",Female header 1x8 2.54mm THT
 61304011121,Wurth Elektronik,2,"J3,J5,J6,J7,J10,J11,JP1",Male header strip 1x40 2.54mm THT (break to length)
 60900213421,Wurth Elektronik,1,JP1-CAP,Jumper 2.54mm
+61300411821,Wurth Elektronik,1,J12 or J13,Female header 1x4 2.54mm THT for external OLED (optional)

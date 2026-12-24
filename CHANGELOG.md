@@ -10,4 +10,5 @@ Eerste versie.
 - Haalt zelf een nieuwe versie op van GitHub en laat dat zien op het OLED en de lichtkrant. Werkt die niet, dan komt de vorige terug.
 - Wifi en logins staan apart in `geheim.h`. Het bordje bewaart zijn instellingen, een update verandert ze niet.
 - Herstart zelf als hij vastloopt of een uur geen verbinding heeft. Te oude meldingen slaat hij over.
-- Print v3, 3D-geprinte lijst en kastje.
+- Extern scherm (1,3 of 0,96 inch) op dezelfde pinnen als het schermpje van de C3, met kabel of direct op de print. Allebei tegelijk kan ook.
+- Print v1.0, 3D-geprinte lijst en kastje.
