@@ -96,6 +96,6 @@ Naast die in [verbinding.md](verbinding.md):
 | `matrix`: links staat geen 1 | `MATRIX_MODULES` klopt niet |
 | Tekst op zijn kop | zet `MATRIX_OMGEKEERD` op `1` |
 | Blokjes vallen uit of flikkeren | voeding te zwak, of GND niet doorverbonden |
-| Extern scherm blijft zwart | klopt de rij op de print? Bij zelf bedraden: `SCL` op pin 5, `SDA` op pin 6. Het logboek zegt bij het starten `extern scherm gevonden` |
+| Extern scherm blijft zwart | staat er `GND VCC SCL SDA` op het scherm? Bij zelf bedraden: `SCL` op pin 5, `SDA` op pin 6. Het logboek zegt bij het starten `extern scherm gevonden` |
 | Extern scherm: sneeuw of een rare rand | zet `SCHERM_EXTERN` op `2` (0,96 inch) of `3` (1,3 inch) |
 | `geen OLED gevonden` | normaal bij een bordje zonder scherm, de rest werkt door |
