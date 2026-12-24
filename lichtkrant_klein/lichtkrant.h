@@ -507,11 +507,11 @@ void verwerk(Bericht& b, char bron) {            // bron: 'm' = MQTT, 'n' = ntfy
 
 void eigenMqtt(const String& topic, const String& inhoud, bool) {
   Bericht b;
-  if (topic == "P2000/status") {                 // online / gestopt / offline
+  if (topic == "P2000/status" && (inhoud == "online" || inhoud == "gestopt" || inhoud == "offline")) {
     if (inhoud != ontvangerStatus) oledToon("Pi", "", "Ontvanger " + inhoud, OLED_STATUS_MS, false);
     ontvangerStatus = inhoud;
     logf("MQTT", "ontvanger op de Pi: %s", inhoud.c_str());
-  } else if (topic == "P2000/debug") {           // gewone tekst
+  } else if (topic == "P2000/status") {          // gewone tekst: wat de ontvanger doet
     b.titel = "P2000 debug";
     b.tekst = inhoud;
     b.oled = true;
