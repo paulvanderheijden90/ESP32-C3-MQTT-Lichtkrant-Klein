@@ -1,5 +1,5 @@
 // =====================================================================
-//  Kastje voor P2000ESP-print v3 (100 x 72 mm)
+//  Kastje voor P2000ESP-print v1.0 (100 x 72 mm)
 //  - print op 4 afstandsbusjes, 5 mm boven de bodem
 //  - deksel: 2 lippen aan de USB-kant, 2 schroeven aan de kabelkant
 //  - 4 oren om het kastje op te schroeven

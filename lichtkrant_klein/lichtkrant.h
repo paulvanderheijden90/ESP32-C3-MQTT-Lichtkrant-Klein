@@ -21,8 +21,6 @@
 // modules, omgekeerd, klokAan, scrollMs, herhalen, minuten, scherm en naad, en dan dit bestand.
 // ============================================================
 #pragma once
-#include <Wire.h>
-#include <U8g2lib.h>
 
 // ---------- Eigen deel: maakt de sketch zelf ----------
 int  krantLetter(uint8_t c, uint8_t* kolommen);   // letter zonder lege randen (hoogstens 8), geeft de breedte
@@ -61,10 +59,9 @@ SemaphoreHandle_t krantSlot;            // krantTaak en loop() mogen niet tegeli
 volatile uint32_t matrixTot = 0, meldingTot = 0, voorrangTot = 0;   // tot dan: test, rondlopen, niet verdringen
 uint32_t relaisTot = 0;
 
-U8G2* oled = nullptr;                   // nullptr = geen scherm
+U8G2* oled = nullptr;                   // het scherm dat nu getekend wordt, zie oledTeken()
 bool oledGroot = false;                 // 128 x 64 in plaats van 72 x 40
 String oledInfo, oledTijd, oledTekst;   // bericht op het OLED: herkomst, tijd en tekst
-int oledX = 0, oledTekstBreed = 0;
 bool oledVoorrang = false;
 uint32_t oledTot = 0;                   // tot dan het bericht, daarna het verbindingsscherm
 String oledId;                          // bericht op het OLED, voor "MQTT+ntfy"
@@ -331,8 +328,7 @@ void oledRegel(int y, const char* naam, bool aan, bool ok, time_t laatst) {
   oled->drawStr(g ? 98 : 47, y - 1, laatst ? klok(laatst).c_str() : "--:--");
 }
 
-void oledTeken() {
-  if (!oled) return;
+void oledTekenEen(int oledX) {
   bool g = oledGroot, bericht = nogBezig(oledTot);
   int rechts = g ? 98 : 47, basis = g ? 10 : 7;
   const uint8_t* klein = g ? u8g2_font_6x13_tr : u8g2_font_5x7_tr;
@@ -350,7 +346,7 @@ void oledTeken() {
     oled->drawStr(0, basis, updateBezig && updateProcent < 0 ? "update?" : "wifi ok");
     if (lichtsensor) oledTekstVlak(g ? 53 : 31, 0, g ? 22 : 14, g ? 12 : 9, "LDR", !licht, 2, basis);
   }
-  const char* hoek = !licht && millis() % 4000 < 2000 ? "nacht" : VERSIE;
+  const char* hoek = !licht && millis() % 4000 < 2000 ? "nacht" : versieTekst();
   oled->drawStr(b - oled->getStrWidth(hoek), basis, hoek);
   oled->setFont(klein);
   oled->drawHLine(0, g ? 13 : 10, b);
@@ -373,6 +369,14 @@ void oledTeken() {
   oled->sendBuffer();
 }
 
+void oledTeken() {                               // elk scherm toont hetzelfde, in zijn eigen maat
+  for (int i = 0; i < nSchermen; i++) {
+    oled = schermKies(i);
+    oledGroot = schermen[i].groot;
+    oledTekenEen(schermen[i].x);
+  }
+}
+
 // Een bericht met voorrang blijft staan: andere teksten komen er dan niet overheen (false).
 bool oledToon(const char* info, const String& tijd, const String& tekst, uint32_t ms, bool voorrang) {
   if (!voorrang && oledVoorrang && nogBezig(oledTot)) return false;
@@ -381,11 +385,13 @@ bool oledToon(const char* info, const String& tijd, const String& tekst, uint32_
   oledTijd = tijd;
   oledTekst = zonderAccent(tekst);
   oledId = "";
-  oledX = 0;
   oledTot = millis() + ms;
-  if (!oled) return true;
-  oled->setFont(oledGroot ? u8g2_font_helvB18_tr : u8g2_font_helvB14_tr);
-  oledTekstBreed = oled->getStrWidth(oledTekst.c_str());
+  for (int i = 0; i < nSchermen; i++) {
+    Scherm& s = schermen[i];
+    s.u->setFont(s.groot ? u8g2_font_helvB18_tr : u8g2_font_helvB14_tr);
+    s.breed = s.u->getStrWidth(oledTekst.c_str());
+    s.x = 0;
+  }
   oledTeken();
   return true;
 }
@@ -394,29 +400,14 @@ void oledStap() {
   static uint32_t vorige = 0;
   if (millis() - vorige < 50) return;
   vorige = millis();
-  int b = oledGroot ? 128 : 72;
-  if (oledTekstBreed > b) {                      // past niet: rondlopen
-    oledX -= oledGroot ? 3 : 2;
-    if (oledX < -oledTekstBreed) oledX = b;
+  for (int i = 0; i < nSchermen; i++) {
+    Scherm& s = schermen[i];
+    int b = s.groot ? 128 : 72;
+    if (s.breed <= b) continue;
+    s.x -= s.groot ? 3 : 2;                      // past niet: rondlopen
+    if (s.x < -s.breed) s.x = b;
   }
   oledTeken();
-}
-
-void oledBegin() {                               // 0 = geen, 1 = intern 0,42", 2 = extern 0,96", 3 = extern 1,3"
-  Wire.begin(PIN_SDA, PIN_SCL);
-  if (scherm) for (int adres : { 0x3C, 0x3D }) { // sommige externe schermen staan op 0x3D
-    Wire.beginTransmission(adres);
-    if (Wire.endTransmission() != 0) continue;
-    oledGroot = scherm > 1;
-    if (scherm == 1) oled = new U8G2_SSD1306_72X40_ER_F_HW_I2C(U8G2_R0, U8X8_PIN_NONE, PIN_SCL, PIN_SDA);
-    else if (scherm == 2) oled = new U8G2_SSD1306_128X64_NONAME_F_HW_I2C(U8G2_R0, U8X8_PIN_NONE, PIN_SCL, PIN_SDA);
-    else oled = new U8G2_SH1106_128X64_NONAME_F_HW_I2C(U8G2_R0, U8X8_PIN_NONE, PIN_SCL, PIN_SDA);
-    oled->setI2CAddress(adres << 1);
-    oled->begin();
-    oled->setContrast(255);
-    break;
-  }
-  logf("START", oled ? "OLED gevonden" : scherm ? "geen OLED gevonden" : "zonder OLED");
 }
 
 // ---------- Berichten ----------
@@ -568,11 +559,11 @@ void eigenStatus() {
        (unsigned long)nTest, (unsigned long)nDubbel, (unsigned long)nOud, (unsigned long)nJsonFout);
   logf("MONITOR", "laatste bericht %s: %s",
        laatsteBerichtMs ? (duur(millis() - laatsteBerichtMs) + " geleden").c_str() : "nog geen", laatsteBericht.c_str());
-  logf("MONITOR", "OLED %s, relais %s", oled ? "ok" : "geen", nogBezig(relaisTot) ? "aan" : "uit");
+  logf("MONITOR", "schermen %d, relais %s", nSchermen, nogBezig(relaisTot) ? "aan" : "uit");
 }
 
 void eigenInfo() {
-  logf("INFO", "lichtkrant %d blokken, %d ms per kolom, scherm %d", modules, scrollMs, scherm);
+  logf("INFO", "lichtkrant %d blokken, %d ms per kolom, SCHERM=%d, SCHERM_EXTERN=%d", modules, scrollMs, scherm, schermExtern);
   krantInfo();
 }
 
@@ -627,7 +618,7 @@ void lichtkrantStart() {                         // na algemeenMonitor()
     delay(10000);
     ESP.restart();
   }
-  oledBegin();
+  schermenStart();
   oledToon("V" VERSIE, "", "Wifi verbinden...", OLED_STATUS_MS, false);
   algemeenVerbinden();
 }
