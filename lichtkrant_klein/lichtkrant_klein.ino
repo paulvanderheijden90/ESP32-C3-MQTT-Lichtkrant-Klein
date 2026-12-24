@@ -6,7 +6,7 @@
   Haalt bij elke start en als de wifi terugkomt zelf een nieuwe versie op van GitHub.
 
   algemeen.h    wifi, MQTT, ntfy, logboek, lichtsensor, leds en opdrachten   gelijk in alle projecten
-  update.h      nieuwe versie ophalen                                        gelijk in alle projecten
+  bijwerken.h   nieuwe versie ophalen                                        gelijk in alle projecten
   lichtkrant.h  meldingen, wachtrij, klok, OLED en relais                    gelijk bij Klein en Groot
   dit bestand   alleen de MAX7219-modules
 
