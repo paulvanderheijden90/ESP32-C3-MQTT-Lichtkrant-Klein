@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="760" viewBox="0 0 1040 760" font-family="DejaVu Sans, Arial"><rect width="1040" height="760" fill="#fff"/>
+<text x="40" y="44" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">Lichtkrant Klein - aansluitschema zonder print</text>
+<text x="40" y="68" font-size="14" fill="#57606a" text-anchor="start" font-weight="400">Pinnen gelijk aan de code v1.0 bèta. Met print v3: zie print/README.md</text>
+<rect x="140" y="100" width="210" height="560" rx="12" fill="#e8f1fc" stroke="#1f5fa8" stroke-width="2"/>
+<text x="215" y="272" font-size="21" fill="#0f3d73" text-anchor="middle" font-weight="700">ESP32-C3</text>
+<text x="215" y="294" font-size="14" fill="#0f3d73" text-anchor="middle" font-weight="400">met 0,42" OLED</text>
+<text x="245" y="314" font-size="12" fill="#0f3d73" text-anchor="middle" font-weight="400">OLED: GPIO 5 (SDA), 6 (SCL)</text>
+<path d="M90 150L140 150" stroke="#d62728" stroke-width="3" fill="none"/>
+<text x="82" y="155" font-size="15" fill="#d62728" text-anchor="end" font-weight="700">5V</text>
+<text x="150" y="155" font-size="15" fill="#1f2328" text-anchor="start" font-weight="400">5V</text>
+<path d="M100 200L140 200" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M100 200L100 214" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M87 214L113 214" stroke="#222" stroke-width="2.5" fill="none"/>
+<path d="M92 219L108 219" stroke="#222" stroke-width="2.5" fill="none"/>
+<path d="M97 224L103 224" stroke="#222" stroke-width="2.5" fill="none"/>
+<text x="150" y="205" font-size="15" fill="#1f2328" text-anchor="start" font-weight="400">GND</text>
+<rect x="640" y="110" width="330" height="150" rx="10" fill="#26292e"/>
+<text x="805" y="180" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">12 × MAX7219 (FC-16)</text>
+<text x="805" y="204" font-size="13" fill="#c9d1d9" text-anchor="middle" font-weight="400">3 strips van 4-in-1, op de DIN-kant</text>
+<path d="M350 140L640 140" stroke="#1f77b4" stroke-width="3" fill="none"/>
+<text x="340" y="145" font-size="15" fill="#1f2328" text-anchor="end" font-weight="400">GPIO 4</text>
+<text x="652" y="145" font-size="15" fill="#fff" text-anchor="start" font-weight="400">CLK</text>
+<path d="M350 185L640 185" stroke="#1f77b4" stroke-width="3" fill="none"/>
+<text x="340" y="190" font-size="15" fill="#1f2328" text-anchor="end" font-weight="400">GPIO 0</text>
+<text x="652" y="190" font-size="15" fill="#fff" text-anchor="start" font-weight="400">DIN</text>
+<path d="M350 230L640 230" stroke="#1f77b4" stroke-width="3" fill="none"/>
+<text x="340" y="235" font-size="15" fill="#1f2328" text-anchor="end" font-weight="400">GPIO 7</text>
+<text x="652" y="235" font-size="15" fill="#fff" text-anchor="start" font-weight="400">CS</text>
+<path d="M900 84L900 110" stroke="#d62728" stroke-width="3" fill="none"/>
+<text x="912" y="96" font-size="15" fill="#d62728" text-anchor="start" font-weight="700">5V</text>
+<path d="M900 260L900 264" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M900 264L900 278" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M887 278L913 278" stroke="#222" stroke-width="2.5" fill="none"/>
+<path d="M892 283L908 283" stroke="#222" stroke-width="2.5" fill="none"/>
+<path d="M897 288L903 288" stroke="#222" stroke-width="2.5" fill="none"/>
+<rect x="640" y="320" width="220" height="70" rx="10" fill="#e7f5ee" stroke="#0b6e4f" stroke-width="2"/>
+<text x="765" y="352" font-size="16" fill="#0b4f3a" text-anchor="middle" font-weight="700">Relaismodule 5V</text>
+<text x="765" y="374" font-size="12" fill="#0b4f3a" text-anchor="middle" font-weight="400">laag = aan</text>
+<path d="M350 355L640 355" stroke="#1f77b4" stroke-width="3" fill="none"/>
+<text x="340" y="360" font-size="15" fill="#1f2328" text-anchor="end" font-weight="400">GPIO 10</text>
+<text x="650" y="360" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400">IN</text>
+<path d="M700 300L700 320" stroke="#d62728" stroke-width="3" fill="none"/>
+<text x="712" y="312" font-size="15" fill="#d62728" text-anchor="start" font-weight="700">5V</text>
+<path d="M700 390L700 404" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M687 404L713 404" stroke="#222" stroke-width="2.5" fill="none"/>
+<path d="M692 409L708 409" stroke="#222" stroke-width="2.5" fill="none"/>
+<path d="M697 414L703 414" stroke="#222" stroke-width="2.5" fill="none"/>
+<path d="M860 355L890 355" stroke="#777" stroke-width="3" fill="none"/>
+<text x="896" y="350" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400">COM / NO:</text>
+<text x="896" y="368" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400">lamp of zoemer</text>
+<path d="M350 450L430 450" stroke="#1f77b4" stroke-width="3" fill="none"/>
+<text x="340" y="455" font-size="15" fill="#1f2328" text-anchor="end" font-weight="400">GPIO 1</text>
+<rect x="430" y="440" width="70" height="20" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="465" y="434" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="400">220 Ω</text>
+<path d="M500 450L550 450" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M550 437L550 463L574 450Z" fill="#e5484d" stroke="#222" stroke-width="2"/>
+<path d="M575 437L575 463" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M575 450L612 450" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M612 450L612 464" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M599 464L625 464" stroke="#222" stroke-width="2.5" fill="none"/>
+<path d="M604 469L620 469" stroke="#222" stroke-width="2.5" fill="none"/>
+<path d="M609 474L615 474" stroke="#222" stroke-width="2.5" fill="none"/>
+<text x="562" y="430" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="400">LED 1</text>
+<text x="645" y="455" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400">aan = verbonden met MQTT</text>
+<path d="M350 520L430 520" stroke="#1f77b4" stroke-width="3" fill="none"/>
+<text x="340" y="525" font-size="15" fill="#1f2328" text-anchor="end" font-weight="400">GPIO 20 (RX)</text>
+<rect x="430" y="510" width="70" height="20" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="465" y="504" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="400">220 Ω</text>
+<path d="M500 520L550 520" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M550 507L550 533L574 520Z" fill="#e5484d" stroke="#222" stroke-width="2"/>
+<path d="M575 507L575 533" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M575 520L612 520" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M612 520L612 534" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M599 534L625 534" stroke="#222" stroke-width="2.5" fill="none"/>
+<path d="M604 539L620 539" stroke="#222" stroke-width="2.5" fill="none"/>
+<path d="M609 544L615 544" stroke="#222" stroke-width="2.5" fill="none"/>
+<text x="562" y="500" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="400">LED 2</text>
+<text x="645" y="525" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400">aan = verbonden met ntfy</text>
+<text x="645" y="476" font-size="12" fill="#57606a" text-anchor="start" font-weight="400">lange poot aan de weerstand, korte poot aan GND</text>
+<path d="M350 600L540 600" stroke="#1f77b4" stroke-width="3" fill="none"/>
+<text x="340" y="605" font-size="15" fill="#1f2328" text-anchor="end" font-weight="400">GPIO 3</text>
+<circle cx="430" cy="600" r="5" fill="#222"/>
+<circle cx="565" cy="600" r="25" fill="#fff7d6" stroke="#222" stroke-width="2"/>
+<text x="565" y="605" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="700">LDR</text>
+<path d="M590 600L640 600" stroke="#e67e00" stroke-width="3" fill="none"/>
+<text x="650" y="605" font-size="14" fill="#e67e00" text-anchor="start" font-weight="700">3V3-pin van de ESP32-C3</text>
+<path d="M430 600L430 630" stroke="#222" stroke-width="3" fill="none"/>
+<rect x="420" y="630" width="20" height="50" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="450" y="660" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400">10 kΩ</text>
+<path d="M430 680L430 694" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M417 694L443 694" stroke="#222" stroke-width="2.5" fill="none"/>
+<path d="M422 699L438 699" stroke="#222" stroke-width="2.5" fill="none"/>
+<path d="M427 704L433 704" stroke="#222" stroke-width="2.5" fill="none"/>
+<rect x="560" y="650" width="450" height="88" rx="8" fill="#fff4f4" stroke="#d62728"/>
+<text x="575" y="674" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400">5V-voeding, minstens 3 A. Verbind alle GND met elkaar.</text>
+<text x="575" y="698" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400">MAX en relais nooit via de ESP voeden.</text>
+<text x="575" y="722" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400">5V los voordat je USB insteekt. Geen 230V.</text>
+</svg>
