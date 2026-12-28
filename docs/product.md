@@ -38,9 +38,15 @@ De Pi bepaalt dit per soort melding, met het lijstje `DOEN` in `config.py` op de
 
 ## Aansluiten
 
+**ESP32-C3 met 0,42" OLED**
+
 ![Aansluitschema](aansluitschema.png)
 
-Dit schema is voor zelf bedraad en voor de oude print v1.0. Voor print v1.1: zie het [schema van v1.1](../print/README.md).
+**ESP32-C3 Super Mini**
+
+![Aansluitschema Super Mini](aansluitschema-supermini.png)
+
+Deze schema's zijn voor zelf bedraad, met `PRINT_VERSIE` op `10`. Het eerste geldt ook voor de oude print v1.0. De pinnen zijn bij beide bordjes gelijk. Voor print v1.1: zie het [schema van v1.1](../print/README.md).
 
 | Van | Naar | Pin van de ESP32-C3 |
 | --- | --- | --- |
