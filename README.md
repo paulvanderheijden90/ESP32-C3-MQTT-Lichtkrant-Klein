@@ -2,7 +2,7 @@
 
 Kleine P2000-lichtkrant met MAX7219-modules op een ESP32-C3 met 0,42"-OLED. Krijgt de meldingen van [Rpi-P2000-home](https://github.com/paulvanderheijden90/Rpi-P2000-home) (privé).
 
-**Versie 1.0.1** · verbindingscode 1.0.1
+**Versie 1.0.2** · verbindingscode 1.0.1
 
 ![Lichtkrant](behuizing/img/lichtkrant.png)
 
