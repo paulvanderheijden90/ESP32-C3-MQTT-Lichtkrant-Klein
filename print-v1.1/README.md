@@ -10,7 +10,7 @@
 
 ## Anders dan v1.0
 
-> **Zet `PRINT_VERSIE` op `11` in `config.h`** en upload 1 keer via USB, met software 1.0.2 of hoger. De MAX-modules zitten op andere pinnen dan bij v1.0. Het bordje onthoudt dit, ook na een update.
+> **Zet `PRINT_VERSIE` op `11` in `config.h`** en upload 1 keer via USB, met de nieuwste code van GitHub. De opdracht `info` laat daarna `print v1.1` zien. De MAX-modules zitten op andere pinnen dan bij v1.0. Het bordje onthoudt dit, ook na een update.
 
 - Op de print staat nu meer uitleg: MQTT en NTFY bij de leds, en op de achterkant wat de leds en aansluitingen doen.
 - 100 × 60 mm in plaats van 100 × 72 mm. De 5V- en GND-strip zijn weg: de MAX-modules krijgen 5V direct van de voeding.
