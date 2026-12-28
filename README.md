@@ -1,12 +1,25 @@
 # ESP32-C3 MQTT Lichtkrant Klein
 
-Kleine P2000-lichtkrant met MAX7219-modules op een ESP32-C3 met 0,42"-OLED. Krijgt de meldingen van [Rpi-P2000-home](https://github.com/paulvanderheijden90/Rpi-P2000-home) (privé).
+Kleine P2000-lichtkrant met MAX7219-modules op een ESP32-C3 met 0,42"-OLED of een ESP32-C3 Super Mini. Krijgt de meldingen van [Rpi-P2000-home](https://github.com/paulvanderheijden90/Rpi-P2000-home) (privé).
 
 **Versie 1.0.2** · verbindingscode 1.0.1
 
 ![Lichtkrant](behuizing/img/lichtkrant.png)
 
 > **Stand van zaken:** versie 1.0.0 compileert en is in een emulator getest, maar draaide nog niet op een bordje. De behuizing is nog niet geprint.
+
+## Print v1.1
+
+![Voor- en achterkant van print v1.1](print-v1.1/P2000ESP-print-v1.1.png)
+
+Er past **één** ESP op, met de USB naar de rand:
+
+| Plek | Bordje | Voetjes |
+| --- | --- | --- |
+| A | ESP32-C3 met 0,42" OLED | J1 en J2 |
+| B | ESP32-C3 Super Mini | J12 en J13 |
+
+Zet `PRINT_VERSIE` op `11` in `config.h` en upload 1 keer via USB. Op de oude print v1.0 past de Super Mini alleen met een [verloopprintje](print/README.md#verloopprintje-voor-een-supermini-met-antenne).
 
 ## Documentatie
 
