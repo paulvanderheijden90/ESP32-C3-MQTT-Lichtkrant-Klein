@@ -1,6 +1,6 @@
 # Behuizing
 
-Twee dingen om te 3D-printen: de [lichtkrant](#lichtkrant) en een [kastje voor print v1.0](#kastje-voor-print-v10).
+Twee dingen om te 3D-printen: de [lichtkrant](#lichtkrant) en een [kastje voor de eerdere print](#kastje-voor-de-eerdere-print).
 
 > **Deze versie is nog niet geprint.** De maten zijn alleen in het model gecontroleerd. Print eerst `lichtkrant_part1` en pas een module.
 
@@ -45,11 +45,11 @@ Een module eruit halen: duw de haakjes van achter met een schroevendraaier naar 
 
 Open `lichtkrant_frame.scad` in [OpenSCAD](https://openscad.org). Meet vooral de dikte van je modules na (`mod_h`, standaard 12 mm), anders klikken ze niet goed. De ruimte voor draden is `wire_gap`.
 
-# Kastje voor print v1.0
+# Kastje voor de eerdere print
 
-> **Past niet op print v1.1.** Dit kastje is gemaakt voor de oude print v1.0 (100 × 72 mm). Print v1.1 is 100 × 60 mm en heeft de schroefgaten op een andere plek.
+> **Past niet op de huidige print.** Dit kastje is gemaakt voor een eerdere print van 100 × 72 mm. Print v1.0 is 100 × 60 mm en heeft de schroefgaten op een andere plek.
 
-Voor de oude print met ESP32 en relais. De print ligt 5 mm boven de bodem. Buitenmaat 107 × 96 mm, met oren 136 mm breed. Er zijn 2 uitvoeringen:
+Voor de eerdere print met ESP32 en relais. De print ligt 5 mm boven de bodem. Buitenmaat 107 × 96 mm, met oren 136 mm breed. Er zijn 2 uitvoeringen:
 
 - **ESP32-C3 met OLED**, direct op de print: 38 mm hoog, met een venster voor het schermpje.
 - **SuperMini met antenne op het verloopprintje:** 47 mm hoog, USB hoger en 3,8 mm naar links, en links een gat van 6,5 mm voor een SMA-antennebus.

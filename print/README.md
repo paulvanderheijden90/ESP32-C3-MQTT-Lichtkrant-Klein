@@ -1,34 +1,32 @@
-# Print v1.1
+# Print v1.0
 
 Print voor de ESP32-C3, de levelshifter, het relais en alle aansluitingen.
 
-100 × 60 mm, 2 lagen. Alle P2000-prints hebben deze maat, met de schroefgaten op dezelfde plek: 92 × 52 mm hart op hart, 4 mm van de rand. De schakeling is gelijk aan print v1.1 van Lichtkrant Groot, alleen de opdruk is anders.
+100 × 60 mm, 2 lagen. Alle P2000-prints hebben deze maat, met de schroefgaten op dezelfde plek: 92 × 52 mm hart op hart, 4 mm van de rand. De schakeling is gelijk aan print v1.0 van Lichtkrant Groot, alleen de opdruk is anders.
 
-![Aansluitschema](P2000ESP-print-v1.1-aansluitschema.png)
+![Aansluitschema](P2000ESP-print-v1.0-aansluitschema.png)
 
 > **Geen 230V aansluiten.** Het relais op deze print is voor maximaal 30V en 5A.
 
-> **Nog niet gemaakt en getest.** Met de computer gecontroleerd: geen open verbindingen of kortsluitingen, en de schakeling is nagelopen. Print eerst `P2000ESP-print-v1.1-ware-grootte.pdf` op 100% en leg je onderdelen erop. Bestel daarna het kleinste aantal.
+> **Nog niet gemaakt en getest.** Met de computer gecontroleerd: geen open verbindingen of kortsluitingen, en de schakeling is nagelopen. Print eerst `P2000ESP-print-v1.0-ware-grootte.pdf` op 100% en leg je onderdelen erop. Bestel daarna het kleinste aantal.
 
 ## Eerst instellen
 
-Zet `PRINT_VERSIE` op `11` in `config.h` en upload 1 keer via USB. De opdracht `info` laat daarna `print v1.1` zien. Het bordje onthoudt dit, ook na een update. Zonder deze instelling blijft de lichtkrant donker.
+Zet `ZELF_BEDRAAD` op `0` in `config.h` en upload 1 keer via USB. De opdracht `info` laat daarna `print v1.0` zien. Het bordje onthoudt dit, ook na een update. Zonder deze instelling blijft de lichtkrant donker.
 
 ## Bestanden
 
 | Bestand | Waarvoor |
 | --- | --- |
-| `P2000ESP-print-v1.1-gerber.zip` | bestellen bij bijvoorbeeld JLCPCB |
-| `P2000ESP-print-v1.1.kicad_pcb` | ontwerp (KiCad), ook om te bestellen bij Aisler |
-| `P2000ESP-print-v1.1-ware-grootte.pdf` | op papier printen om te passen, vóór je bestelt |
-| `P2000ESP-print-v1.1-aansluitschema.pdf` | aansluitschema om te printen |
-| `P2000ESP-print-v1.1.png` | voor- en achterkant |
-
-De pdf op ware grootte heeft nog niet alle opdruk. De maten en plekken kloppen.
+| `P2000ESP-print-v1.0-gerber.zip` | bestellen bij bijvoorbeeld JLCPCB |
+| `P2000ESP-print-v1.0.kicad_pcb` | ontwerp (KiCad), ook om te bestellen bij Aisler |
+| `P2000ESP-print-v1.0-ware-grootte.pdf` | op papier printen om te passen, vóór je bestelt |
+| `P2000ESP-print-v1.0-aansluitschema.pdf` | aansluitschema om te printen |
+| `P2000ESP-print-v1.0.png` | voor- en achterkant |
 
 ## Bestellen
 
-Upload `P2000ESP-print-v1.1-gerber.zip`: 2 lagen, 100 × 60 mm, 1,6 mm dik, 1 oz koper, HASL loodvrij. Bij Aisler kan ook het `.kicad_pcb`-bestand.
+Upload `P2000ESP-print-v1.0-gerber.zip`: 2 lagen, 100 × 60 mm, 1,6 mm dik, 1 oz koper, HASL loodvrij. Bij Aisler kan ook het `.kicad_pcb`-bestand.
 
 Onderdelen: zie de [bestellijst van Lichtkrant Groot](https://github.com/paulvanderheijden90/ESP32-C3-MQTT-Lichtkrant-Groot/blob/main/print/BESTELLIJST.md), die zijn gelijk.
 
