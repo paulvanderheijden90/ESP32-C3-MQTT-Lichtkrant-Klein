@@ -2,7 +2,7 @@
 
 Kleine P2000-lichtkrant met MAX7219-modules op een ESP32-C3 met 0,42"-OLED. Krijgt de meldingen van [Rpi-P2000-home](https://github.com/paulvanderheijden90/Rpi-P2000-home) (privé).
 
-**Versie 1.0.0** · verbindingscode 1.0.0
+**Versie 1.0.1** · verbindingscode 1.0.1
 
 ![Lichtkrant](behuizing/img/lichtkrant.png)
 
@@ -15,7 +15,7 @@ Kleine P2000-lichtkrant met MAX7219-modules op een ESP32-C3 met 0,42"-OLED. Krij
 | Verbinding: wifi, MQTT, ntfy, leds en storingen | [docs/verbinding.md](docs/verbinding.md) |
 | Berichten: voorbeelden van alles wat je kunt sturen | [docs/berichten.md](docs/berichten.md) |
 | Product: aansluiten, instellen en opdrachten | [docs/product.md](docs/product.md) |
-| Print v1.0: solderen en bestellen | [print/](print/README.md) |
+| Print v1.0.1: solderen en bestellen | [print/](print/README.md) |
 | 3D-geprinte lijst en kastje | [behuizing/](behuizing/README.md) |
 | Uitleg op 1 A4, om op te hangen | [handleiding-kazerne.pdf](docs/handleiding-kazerne.pdf) |
 | Wijzigingen | [CHANGELOG.md](CHANGELOG.md) |

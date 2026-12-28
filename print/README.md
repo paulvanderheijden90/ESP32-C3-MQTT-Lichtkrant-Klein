@@ -1,4 +1,4 @@
-# Print v1.0
+# Print v1.0.1
 
 Print waar de ESP32-C3, het relais en alle aansluitingen op zitten. 100 × 72 mm, 2 lagen. De pinnen zijn gelijk aan die in de software.
 
@@ -10,14 +10,16 @@ Print waar de ESP32-C3, het relais en alle aansluitingen op zitten. 100 × 72 mm
 
 ## Bestanden
 
+Op v1.0.1 staat meer uitleg dan op v1.0: bij de aansluitingen, en op de achterkant wat de leds betekenen. Alleen de opdruk is anders. Sporen, gaten en onderdelen zijn gelijk, dus de bestanden met v1.0 in de naam gelden ook voor v1.0.1.
+
 | Bestand | Waarvoor |
 | --- | --- |
-| `P2000ESP-print-v1.0.kicad_pcb` | ontwerp (KiCad), met artikelnummers. Ook om te bestellen bij Aisler |
-| `P2000ESP-print-v1.0-gerber.zip` | bestellen bij bijvoorbeeld JLCPCB |
+| `P2000ESP-print-v1.0.1.kicad_pcb` | ontwerp (KiCad), met artikelnummers. Ook om te bestellen bij Aisler |
+| `P2000ESP-print-v1.0.1-gerber.zip` | bestellen bij bijvoorbeeld JLCPCB |
 | `P2000ESP-print-v1.0-soldeerplan.pdf` | **soldeerplan**, stap voor stap met plaatjes |
 | `P2000ESP-print-v1.0-onderdelen.csv` | onderdelenlijst voor 1 print |
 | `P2000ESP-print-v1.0-aansluitschema.pdf` | aansluitschema om te printen (A4) |
-| `P2000ESP-print-v1.0.png` | voor- en achterkant |
+| `P2000ESP-print-v1.0.1.png` | voor- en achterkant |
 | `P2000ESP-verloopprintje-supermini.png` | verloopprintje voor een SuperMini met antenne |
 
 Bestellen: 2 lagen, 1,6 mm dik, 1 oz koper.
@@ -31,7 +33,7 @@ De print is gemaakt voor het ESP32-C3-bordje met 0,42" OLED: rijen 17,78 mm uit 
 | Strip `IN` | 5V-voeding, minstens 3 A. Let op plus en min: er zit geen beveiliging op |
 | Strip `MAX` (3×) | 5V en GND van de MAX-modules |
 | `MAX7219` | GND, DIN, CS en CLK naar de DIN-kant van module 1 |
-| `LED 1`, `LED 2` | leds, zonder extra weerstand. Lange poot aan de + |
+| `LED 1`, `LED 2` | `LED 1` = MQTT, `LED 2` = ntfy. Leds, zonder extra weerstand. Lange poot aan de + |
 | `LDR` | lichtsensor, maakt niet uit hoe om |
 | `COM` en `NO` | lamp of zoemer die aangaat bij een melding |
 | `SCHERM` | extern scherm, zie [Extern scherm](#extern-scherm) |

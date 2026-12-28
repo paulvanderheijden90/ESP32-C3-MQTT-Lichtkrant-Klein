@@ -15,7 +15,7 @@
 */
 
 #define PROJECT     "Lichtkrant Klein"
-#define VERSIE      "1.0.0"       // hoger maken = alle bordjes halen hem op
+#define VERSIE      "1.0.1"       // hoger maken = alle bordjes halen hem op
 #define UPDATE_REPO "ESP32-C3-MQTT-Lichtkrant-Klein"
 
 #include <MD_MAX72xx.h>
