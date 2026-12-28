@@ -1,4 +1,4 @@
-# Lichtkrant Klein 1.0.2
+# Lichtkrant Klein 1.0.1
 
 Alles wat alleen bij dit product hoort. Wifi, MQTT, ntfy en leds staan in [verbinding.md](verbinding.md), voorbeelden van alle berichten in [berichten.md](berichten.md).
 
@@ -40,7 +40,7 @@ De Pi bepaalt dit per soort melding, met het lijstje `DOEN` in `config.py` op de
 
 ![Aansluitschema](aansluitschema.png)
 
-Dit schema is voor print v1.0 of zelf bedraad. Voor print v1.1: zie het [schema van v1.1](../print-v1.1/README.md).
+Dit schema is voor zelf bedraad en voor de oude print v1.0. Voor print v1.1: zie het [schema van v1.1](../print/README.md).
 
 | Van | Naar | Pin van de ESP32-C3 |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ Dit schema is voor print v1.0 of zelf bedraad. Voor print v1.1: zie het [schema 
 
 - **Nooit 5V op de pin van IN/UIT.** De ESP kan maar 3,3V hebben.
 
-Met de print: zie [print v1.1](../print-v1.1/README.md) of [print v1.0](../print/README.md).
+Met de print: zie [print v1.1](../print/README.md).
 
 ## Instellingen
 
