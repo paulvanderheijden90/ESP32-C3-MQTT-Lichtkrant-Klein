@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 - 28 december 2026
+
+- Wordt het donker, dan staat dat nu meteen in de seriële monitor en op `esp/status/<APPARAAT>`. Eerst kwam die regel pas na `DONKER_SEC` (30 seconden). Wordt het eerder weer licht, dan zie je dat ook. Uitgaan doet hij nog steeds pas na `DONKER_SEC`.
+
 ## 1.0.1 - 28 december 2026
 
 - Werkt met de nieuwe print v1.0 en met zelf bedraad. Kies met `ZELF_BEDRAAD` in `config.h`: `0` voor de print, `1` voor zelf bedraad of een eerdere print. Een bordje dat nog niets bewaard heeft, blijft op `1`: wat al werkt, blijft na de update werken.

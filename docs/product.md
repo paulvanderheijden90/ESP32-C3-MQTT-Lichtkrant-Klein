@@ -1,4 +1,4 @@
-# Lichtkrant Klein 1.0.1
+# Lichtkrant Klein 1.0.2
 
 Alles wat alleen bij dit product hoort. Wifi, MQTT, ntfy en leds staan in [verbinding.md](verbinding.md), voorbeelden van alle berichten in [berichten.md](berichten.md).
 
