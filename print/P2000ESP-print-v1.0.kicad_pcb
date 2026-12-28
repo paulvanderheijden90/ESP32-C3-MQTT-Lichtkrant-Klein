@@ -6,7 +6,7 @@
 
   (paper "A4")
   (title_block
-    (rev "1.1")
+    (rev "1.0")
   )
 
   (layers
@@ -3211,7 +3211,7 @@
     (stroke (width 0.1) (type default)) (layer "Edge.Cuts") (tstamp d59a3b6c-fc37-4a70-b845-2521b1cb8247))
   (gr_arc (start 197.5 100) (mid 199.267767 100.732233) (end 200 102.5)
     (stroke (width 0.1) (type default)) (layer "Edge.Cuts") (tstamp dd09622b-e111-45b7-bb8c-61188be5a483))
-  (gr_text "ZET PRINT_VERSIE OP 11" (at 196.95 145.99) (layer "B.SilkS") (tstamp 0eb4f3eb-9b96-4451-942c-b25b27a36d4d)
+  (gr_text "ZET ZELF_BEDRAAD OP 0" (at 196.95 145.99) (layer "B.SilkS") (tstamp 0eb4f3eb-9b96-4451-942c-b25b27a36d4d)
     (effects (font (size 0.8 0.8) (thickness 0.13)) (justify left mirror))
   )
   (gr_text "OM EN OM KNIPPEREN: UPDATE" (at 131.949999 128.3) (layer "B.SilkS") (tstamp 14841d1a-0db7-4151-8d12-c7f12afba672)
@@ -3244,7 +3244,7 @@
   (gr_text "STROBOSCOOP: ER KOMT EEN BERICHT" (at 131.949999 129.95) (layer "B.SilkS") (tstamp 7b406a81-e423-4789-9424-37e252bd0072)
     (effects (font (size 1 1) (thickness 0.155)) (justify left mirror))
   )
-  (gr_text "MQTT Lichtkrant Klein  print v1.1" (at 179 158) (layer "B.SilkS") (tstamp 7fe11135-497f-4e90-b318-82abdd0e6433)
+  (gr_text "MQTT Lichtkrant Klein  print v1.0" (at 179 158) (layer "B.SilkS") (tstamp 7fe11135-497f-4e90-b318-82abdd0e6433)
     (effects (font (size 1.1 1.1) (thickness 0.208)) (justify mirror))
   )
   (gr_text "UIT: WEL WIFI, GEEN VERBINDING" (at 131.949999 125) (layer "B.SilkS") (tstamp 9785fbb2-c3f0-4738-9097-03a0f19bc516)
@@ -3514,7 +3514,7 @@
   (gr_text "5V" (at 124.9 103.5) (layer "F.SilkS") (tstamp a76485fa-6553-4733-b299-bcfa4c5c413b)
     (effects (font (size 0.8 0.8) (thickness 0.15)) (justify right))
   )
-  (gr_text "MQTT Lichtkrant Klein  v1.1" (at 104.5 120 90) (layer "F.SilkS") (tstamp a7916987-4d35-4b97-b303-f591303d308c)
+  (gr_text "MQTT Lichtkrant Klein  v1.0" (at 104.5 120 90) (layer "F.SilkS") (tstamp a7916987-4d35-4b97-b303-f591303d308c)
     (effects (font (size 1 1) (thickness 0.16)))
   )
   (gr_text "Q1 BC557" (at 156.1 134.5) (layer "F.SilkS") (tstamp a9a45374-93e3-4ae7-9448-4022336abac6)

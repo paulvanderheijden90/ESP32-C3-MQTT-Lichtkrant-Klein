@@ -134,7 +134,7 @@
 <text x="486" y="663" font-size="12" fill="#57606a" text-anchor="end" font-weight="400">vrij</text>
 <text x="714" y="535" font-size="12" fill="#57606a" text-anchor="start" font-weight="400">vrij laten</text>
 <rect x="40" y="742" width="560" height="112" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1"/>
-<text x="55" y="772" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400">PRINT_VERSIE blijft 10 in config.h. Dezelfde pinnen als de C3 met OLED.</text>
+<text x="55" y="772" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400">ZELF_BEDRAAD blijft 1 in config.h. Dezelfde pinnen als de C3 met OLED.</text>
 <text x="55" y="801" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400">Leds: lange poot aan de weerstand, korte poot aan GND.</text>
 <text x="55" y="830" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400">Scherm: SCL op 5, SDA op 6. Verbind naam met naam.</text>
 <rect x="630" y="742" width="600" height="112" rx="8" fill="#fff4f4" stroke="#d62728" stroke-width="1"/>

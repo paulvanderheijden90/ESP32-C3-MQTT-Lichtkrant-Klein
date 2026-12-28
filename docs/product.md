@@ -29,7 +29,7 @@ De Pi bepaalt dit per soort melding, met het lijstje `DOEN` in `config.py` op de
 | `oled` | tekst op het schermpje |
 | `voorrang` | gaat voor andere meldingen en blijft langer staan |
 | `relais-15` | relais 15 seconden aan, 1 tot en met 600 |
-| `uit1-30`, `uit2-30` | uitgang 1 of 2 zo lang aan, wat er ook bij `INUIT` staat (Lichtkrant Groot, en Klein met print v1.1) |
+| `uit1-30`, `uit2-30` | uitgang 1 of 2 zo lang aan, wat er ook bij `INUIT` staat (Lichtkrant Groot, en Klein met de print) |
 | `herhaal-3` | tekst precies 3 keer voorbij, 1 tot en met 50. Alleen `voorrang` komt ertussen, daarna begint hij opnieuw |
 | `helder-10` | helderheid 1 tot en met 10, alleen voor deze melding. Feller = meer stroom |
 | `nacht` | lichtkrant, relais en uitgangen werken ook in het donker |
@@ -46,14 +46,14 @@ De Pi bepaalt dit per soort melding, met het lijstje `DOEN` in `config.py` op de
 
 ![Aansluitschema Super Mini](aansluitschema-supermini.png)
 
-Deze schema's zijn voor zelf bedraad, met `PRINT_VERSIE` op `10`. Het eerste geldt ook voor de oude print v1.0. De pinnen zijn bij beide bordjes gelijk. Voor print v1.1: zie het [schema van v1.1](../print/README.md).
+Deze schema's zijn voor zelf bedraad, met `ZELF_BEDRAAD` op `1`. Het eerste geldt ook voor een eerdere print (100 × 72 mm). De pinnen zijn bij beide bordjes gelijk. Voor print v1.0: zie het [schema van de print](../print/README.md).
 
 | Van | Naar | Pin van de ESP32-C3 |
 | --- | --- | --- |
 | MAX7219 CLK | ESP | GPIO 4 |
-| MAX7219 DIN | ESP | GPIO 0, print v1.1: GPIO 21 |
-| MAX7219 CS | ESP | GPIO 7, print v1.1: GPIO 2 |
-| IN/UIT 1 en 2, alleen print v1.1 | ESP, 3,3V | GPIO 7 en 0 |
+| MAX7219 DIN | ESP | GPIO 0, print v1.0: GPIO 21 |
+| MAX7219 CS | ESP | GPIO 7, print v1.0: GPIO 2 |
+| IN/UIT 1 en 2, alleen print v1.0 | ESP, 3,3V | GPIO 7 en 0 |
 | MAX7219 VCC / GND | 5V-voeding | - |
 | Relaismodule IN (laag = aan) | ESP | GPIO 10 |
 | Relaismodule VCC / GND | 5V-voeding | - |
@@ -69,7 +69,7 @@ Deze schema's zijn voor zelf bedraad, met `PRINT_VERSIE` op `10`. Het eerste gel
 
 - **Nooit 5V op de pin van IN/UIT.** De ESP kan maar 3,3V hebben.
 
-Met de print: zie [print v1.1](../print/README.md).
+Met de print: zie [print v1.0](../print/README.md).
 
 ## Instellingen
 
@@ -77,7 +77,7 @@ Deel PRODUCT in `config.h`:
 
 | Instelling | Standaard | Wat |
 | --- | --- | --- |
-| `PRINT_VERSIE` | `10` | `10` = print v1.0 of zelf bedraad, `11` = print v1.1 |
+| `ZELF_BEDRAAD` | `1` | `0` = print v1.0 (100 × 60 mm), `1` = zelf bedraad of een eerdere print |
 | `MATRIX_MODULES` | `12` | aantal blokjes van 8x8, een strip van 4-in-1 = 4 |
 | `MATRIX_OMGEKEERD` | `0` | `1` = beeld 180° draaien |
 | `MATRIX_HELDER` | `2` | helderheid 0 tot en met 15, feller = meer stroom |
@@ -85,7 +85,7 @@ Deel PRODUCT in `config.h`:
 | `MATRIX_SCROLL_MS` | `40` | snelheid, lager is sneller |
 | `MELDING_HERHALEN` | `1` | `0` = 1 keer voorbij |
 | `MELDING_MINUTEN` | `1` | zo lang loopt een melding rond, `0` = blijven lopen |
-| `INUIT_1`, `INUIT_2` | `1`, `2` | alleen print v1.1. Uitgang: `0` alleen met opdracht, `1` elke melding, `2` alleen met voorrang. `3` = ingang |
+| `INUIT_1`, `INUIT_2` | `1`, `2` | alleen print v1.0. Uitgang: `0` alleen met opdracht, `1` elke melding, `2` alleen met voorrang. `3` = ingang |
 | `UITGANG_SECONDEN` | `15` | zo lang gaan de uitgangen aan |
 
 ## Opdrachten
@@ -106,7 +106,7 @@ Naast die voor [alle bordjes](berichten.md#alle-bordjes):
 
 | Wat je ziet | Wat je doet |
 | --- | --- |
-| Lichtkrant donker | klopt `PRINT_VERSIE`? De opdracht `info` laat hem zien. En is het licht genoeg? Kijk met `ldr` en `status` |
+| Lichtkrant donker | klopt `ZELF_BEDRAAD`? De opdracht `info` laat zien wat er staat. En is het licht genoeg? Kijk met `ldr` en `status` |
 | `matrix`: links staat geen 1 | `MATRIX_MODULES` klopt niet |
 | Tekst op zijn kop | zet `MATRIX_OMGEKEERD` op `1` |
 | Blokjes vallen uit of flikkeren | voeding te zwak, of GND niet doorverbonden |

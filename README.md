@@ -6,11 +6,11 @@ Kleine P2000-lichtkrant met MAX7219-modules op een ESP32-C3 met 0,42"-OLED of ee
 
 ![Lichtkrant](behuizing/img/lichtkrant.png)
 
-> **Stand van zaken:** de software draait op een bordje en haalt zelf updates op. Print v1.1 en de behuizing zijn nog niet gemaakt.
+> **Stand van zaken:** de software draait op een bordje en haalt zelf updates op. Print v1.0 en de behuizing zijn nog niet gemaakt.
 
-## Print v1.1
+## Print v1.0
 
-![Voor- en achterkant van print v1.1](print/P2000ESP-print-v1.1.png)
+![Voor- en achterkant van print v1.0](print/P2000ESP-print-v1.0.png)
 
 Er past **één** ESP op, met de USB naar de rand:
 
@@ -19,7 +19,7 @@ Er past **één** ESP op, met de USB naar de rand:
 | A | ESP32-C3 met 0,42" OLED | J1 en J2 |
 | B | ESP32-C3 Super Mini | J12 en J13 |
 
-Zet `PRINT_VERSIE` op `11` in `config.h` en upload 1 keer via USB.
+Zet `ZELF_BEDRAAD` op `0` in `config.h` en upload 1 keer via USB.
 
 ## Documentatie
 
@@ -28,7 +28,7 @@ Zet `PRINT_VERSIE` op `11` in `config.h` en upload 1 keer via USB.
 | Verbinding: wifi, MQTT, ntfy, leds en storingen | [docs/verbinding.md](docs/verbinding.md) |
 | Berichten: voorbeelden van alles wat je kunt sturen | [docs/berichten.md](docs/berichten.md) |
 | Product: aansluiten, instellen en opdrachten | [docs/product.md](docs/product.md) |
-| Print v1.1: solderen en bestellen | [print/](print/README.md) |
+| Print v1.0: solderen en bestellen | [print/](print/README.md) |
 | 3D-geprinte lijst en kastje | [behuizing/](behuizing/README.md) |
 | Uitleg op 1 A4, om op te hangen | [handleiding-kazerne.pdf](docs/handleiding-kazerne.pdf) |
 | Wijzigingen | [CHANGELOG.md](CHANGELOG.md) |
@@ -38,7 +38,7 @@ Zet `PRINT_VERSIE` op `11` in `config.h` en upload 1 keer via USB.
 1. Installeer in de Arduino IDE **esp32** van Espressif, versie 3.3 of hoger. Kies het bord *ESP32C3 Dev Module*.
 2. Zet **USB CDC On Boot** op *Enabled*. Zet **Partition Scheme** op *Huge APP (3MB No OTA/1MB SPIFFS)*, anders krijg je de fout `Sketch too big`. Updates via wifi blijven werken: de map heeft een eigen indeling (`partitions.csv`).
 3. Installeer de bibliotheken **MD_MAX72XX**, **WebSockets** (Markus Sattler), **ArduinoJson** (7), **U8g2** en **PubSubClient** (Nick O'Leary).
-4. Kopieer `lichtkrant_klein/geheim.example.h` naar `lichtkrant_klein/geheim.h` en vul de regels met `<<<` in: wifi, logins, ntfy-kanaal en een eigen naam bij `APPARAAT`. Kijk daarna of `config.h` klopt voor dit bordje. Heb je print v1.1, zet dan `PRINT_VERSIE` op `11`.
+4. Kopieer `lichtkrant_klein/geheim.example.h` naar `lichtkrant_klein/geheim.h` en vul de regels met `<<<` in: wifi, logins, ntfy-kanaal en een eigen naam bij `APPARAAT`. Kijk daarna of `config.h` klopt voor dit bordje. Heb je print v1.0 (100 × 60 mm), zet dan `ZELF_BEDRAAD` op `0`.
 5. Haal eerst jumper JP1 van de print, of zonder print de voeding los. Steek dan pas de USB-kabel in.
 6. Klik op *Verify* en daarna op *Upload*. Lukt dat niet: houd **BOOT** vast, druk op **RESET**, laat **BOOT** los en probeer opnieuw.
 7. Haal USB los, zet JP1 terug en zet de voeding aan. LED 1 en LED 2 horen allebei te branden.

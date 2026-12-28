@@ -29,8 +29,8 @@
 // ============================================================
 
 // ---------- Print ----------
-// Staat op de print. De pinnen van de MAX7219 zijn anders.
-#define PRINT_VERSIE     10  // 10 = print v1.0 of zelf bedraad (DIN op 0, CS op 7), 11 = print v1.1 (DIN op 21, CS op 2)
+// De pinnen van de MAX7219 zijn op de print anders dan bij zelf bedraden.
+#define ZELF_BEDRAAD     1   // 0 = print v1.0 van 100 x 60 mm (DIN op 21, CS op 2), 1 = zelf bedraad of een eerdere print (DIN op 0, CS op 7)
 
 // ---------- Lichtkrant ----------
 // Aantal blokjes van 8x8 leds. Een strip van 4-in-1 telt als 4,
@@ -43,7 +43,7 @@
 #define MELDING_HERHALEN 1   // 1 = melding blijft rondlopen, 0 = 1 keer voorbij
 #define MELDING_MINUTEN  1   // zo lang loopt een melding rond, daarna weer de klok. 0 = blijven lopen
 
-// ---------- IN/UIT 1 en 2 (pin 7 en pin 0), alleen op print v1.1 ----------
+// ---------- IN/UIT 1 en 2 (pin 7 en pin 0), alleen met de print ----------
 // Uitgang: 0 = alleen met de opdracht uit1 / uit2, 1 = bij elke melding, 2 = alleen bij een melding met voorrang
 //          Voor een relais- of MOSFET-module die "hoog-actief" is en 3,3V begrijpt.
 // Ingang:  3 = knop (tussen de pin en 3V3) of sensor met 3,3V-signaal. NOOIT 5V op de pin.
