@@ -1,4 +1,6 @@
-# Print v1.0.1
+# Print v1.0
+
+> **Oude print.** Bestel [print v1.1](../print-v1.1/README.md): 100 × 60 mm en zonder 5V-strip. Deze map is voor wie v1.0 al heeft.
 
 Print waar de ESP32-C3, het relais en alle aansluitingen op zitten. 100 × 72 mm, 2 lagen. De pinnen zijn gelijk aan die in de software.
 
@@ -10,16 +12,14 @@ Print waar de ESP32-C3, het relais en alle aansluitingen op zitten. 100 × 72 mm
 
 ## Bestanden
 
-Op v1.0.1 staat meer uitleg dan op v1.0: bij de aansluitingen, en op de achterkant wat de leds betekenen. Alleen de opdruk is anders. Sporen, gaten en onderdelen zijn gelijk, dus de bestanden met v1.0 in de naam gelden ook voor v1.0.1.
-
 | Bestand | Waarvoor |
 | --- | --- |
-| `P2000ESP-print-v1.0.1.kicad_pcb` | ontwerp (KiCad), met artikelnummers. Ook om te bestellen bij Aisler |
-| `P2000ESP-print-v1.0.1-gerber.zip` | bestellen bij bijvoorbeeld JLCPCB |
+| `P2000ESP-print-v1.0.kicad_pcb` | ontwerp (KiCad), met artikelnummers. Ook om te bestellen bij Aisler |
+| `P2000ESP-print-v1.0-gerber.zip` | bestellen bij bijvoorbeeld JLCPCB |
 | `P2000ESP-print-v1.0-soldeerplan.pdf` | **soldeerplan**, stap voor stap met plaatjes |
 | `P2000ESP-print-v1.0-onderdelen.csv` | onderdelenlijst voor 1 print |
 | `P2000ESP-print-v1.0-aansluitschema.pdf` | aansluitschema om te printen (A4) |
-| `P2000ESP-print-v1.0.1.png` | voor- en achterkant |
+| `P2000ESP-print-v1.0.png` | voor- en achterkant |
 | `P2000ESP-verloopprintje-supermini.png` | verloopprintje voor een SuperMini met antenne |
 
 Bestellen: 2 lagen, 1,6 mm dik, 1 oz koper.
