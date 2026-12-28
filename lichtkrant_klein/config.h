@@ -28,6 +28,10 @@
 // PRODUCT - alleen voor dit project, zie docs/product.md
 // ============================================================
 
+// ---------- Print ----------
+// Staat op de print. De pinnen van de MAX7219 zijn anders.
+#define PRINT_VERSIE     10  // 10 = print v1.0 of zelf bedraad (DIN op 0, CS op 7), 11 = print v1.1 (DIN op 21, CS op 2)
+
 // ---------- Lichtkrant ----------
 // Aantal blokjes van 8x8 leds. Een strip van 4-in-1 telt als 4,
 // dus 1 strip = 4, 2 strips = 8, 3 strips = 12. Controleren: opdracht "matrix".
@@ -38,3 +42,12 @@
 #define MATRIX_HELDER    2   // helderheid 0 (zwak) tot en met 15 (fel). Feller = meer stroom
 #define MELDING_HERHALEN 1   // 1 = melding blijft rondlopen, 0 = 1 keer voorbij
 #define MELDING_MINUTEN  1   // zo lang loopt een melding rond, daarna weer de klok. 0 = blijven lopen
+
+// ---------- IN/UIT 1 en 2 (pin 7 en pin 0), alleen op print v1.1 ----------
+// Uitgang: 0 = alleen met de opdracht uit1 / uit2, 1 = bij elke melding, 2 = alleen bij een melding met voorrang
+//          Voor een relais- of MOSFET-module die "hoog-actief" is en 3,3V begrijpt.
+// Ingang:  3 = knop (tussen de pin en 3V3) of sensor met 3,3V-signaal. NOOIT 5V op de pin.
+//          De stand gaat naar MQTT: esp/status/<APPARAAT>/in1 en /in2, "aan" of "uit".
+#define INUIT_1          1
+#define INUIT_2          2
+#define UITGANG_SECONDEN 15  // zo lang gaan de uitgangen aan
