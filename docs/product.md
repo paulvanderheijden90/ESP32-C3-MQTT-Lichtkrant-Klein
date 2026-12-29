@@ -38,53 +38,32 @@ De Pi bepaalt dit per soort melding, met het lijstje `DOEN` in `config.py` op de
 
 ## Aansluiten
 
-**ESP32-C3 met 0,42" OLED**
-
-![Aansluitschema](aansluitschema.png)
-
 **ESP32-C3 Super Mini**
 
 ![Aansluitschema Super Mini](aansluitschema-supermini.png)
 
-Deze schema's zijn voor zelf bedraden. De pinnen zijn bij beide bordjes en op de print gelijk. Voor print v1.0: zie het [schema van de print](../print/README.md).
+**ESP32-C3 met 0,42" OLED**
 
-| Van | Naar | Pin van de ESP32-C3 |
+![Aansluitschema OLED](aansluitschema.png)
+
+| Onderdeel | Pin van de ESP32-C3 | Hoe |
 | --- | --- | --- |
-| MAX7219 CLK | ESP | GPIO 4 |
-| MAX7219 DIN | ESP | GPIO 21 (`TX`) |
-| MAX7219 CS | ESP | GPIO 2, met 10 kΩ van GPIO 2 naar 3V3 |
-| IN/UIT 1 en 2, naar keuze | ESP, 3,3V | GPIO 7 en 0 |
-| MAX7219 VCC / GND | 5V-voeding | - |
-| Relaismodule IN (laag = aan) | ESP | GPIO 10 |
-| Relaismodule VCC / GND | 5V-voeding | - |
-| LED 1, via 220 Ω | ESP, korte poot aan GND | GPIO 1 |
-| LED 2, via 220 Ω | ESP, korte poot aan GND | GPIO 20 (`RX`) |
-| LDR | tussen 3V3 en GPIO 3, met 10 kΩ van GPIO 3 naar GND | GPIO 3 |
-| Schermpje van de C3 | zit op het bordje | GPIO 5 (SDA), 6 (SCL) |
-| Extern scherm, naar keuze | ESP, gekruist | GPIO 5 (**SCL**), 6 (**SDA**) |
+| MAX7219 DIN | GPIO 21 (`TX`) | via de 74AHCT125 en 100 Ω |
+| MAX7219 CS | GPIO 2 | via de 74AHCT125 en 100 Ω, met 10 kΩ van GPIO 2 naar 3V3 |
+| MAX7219 CLK | GPIO 4 | via de 74AHCT125 en 100 Ω, met 10 kΩ van GPIO 4 naar GND |
+| MAX7219 VCC / GND | - | elke module direct aan de 5V-voeding |
+| Relais | GPIO 10 | laag = aan, via Q1 en Q2 |
+| LED 1 (MQTT) | GPIO 1 | via 220 Ω, korte poot aan GND |
+| LED 2 (ntfy) | GPIO 20 (`RX`) | via 220 Ω, korte poot aan GND |
+| LDR | GPIO 3 | tussen 3V3 en GPIO 3, met 10 kΩ van GPIO 3 naar GND |
+| IN/UIT 1 en 2 | GPIO 7 en 0 | via 1 kΩ, met 10 kΩ van de pin naar GND |
+| Schermpje van de C3 | GPIO 5 (SDA), 6 (SCL) | zit op het bordje |
+| Extern scherm | GPIO 5 (**SCL**), 6 (**SDA**) | gekruist, voeding 3V3 |
 
-- Voeding: 5V, minstens 3 A. Voed de MAX en het relais nooit via de ESP. Verbind alle GND's met elkaar.
-- De 10 kΩ op GPIO 2 laat de ESP goed opstarten. Op de print zit hij er al op (R8).
-- Haal de 5V los, of met de print jumper JP1, voordat je USB insteekt.
-- **Geen 230V** op het relais van de print: maximaal 30V en 5 A.
-
-- **Nooit 5V op de pin van IN/UIT.** De ESP kan maar 3,3V hebben.
-
-### Op een breadboard
-
-Bouw de lichtkrant op zoals op de print, dan test je ook echt de print. Zet dus de 74AHCT125 (U1) ertussen:
-
-| Van de ESP | In op U1 | Uit op U1, via 100 Ω | Naar module 1 |
-| --- | --- | --- | --- |
-| GPIO 21 (`TX`) | pin 2 | pin 3 | DIN |
-| GPIO 2 | pin 5 | pin 6 | CS |
-| GPIO 4 | pin 9 | pin 8 | CLK |
-
-- U1 pin 13 en 14 aan 5V. Pin 1, 4, 7, 10 en 12 aan GND. Pin 11 blijft vrij.
-- 100 nF tussen pin 14 en pin 7, vlak bij U1.
-- 10 kΩ van GPIO 2 naar 3V3 en 10 kΩ van GPIO 4 naar GND.
-
-Met de print: zie [print v1.0](../print/README.md).
+- Voeding: 5V, minstens 3 A. Voed de modules en het relais nooit via de ESP. Verbind alle GND's met elkaar.
+- Haal de 5V en jumper JP1 los voordat je USB insteekt.
+- **Nooit 5V op een pin van de ESP**, ook niet bij IN/UIT. Hij kan maar 3,3V hebben.
+- **Geen 230V** op het relais: maximaal 30V en 5 A.
 
 ## Instellingen
 
@@ -124,6 +103,6 @@ Naast die voor [alle bordjes](berichten.md#alle-bordjes):
 | `matrix`: links staat geen 1 | `MATRIX_MODULES` klopt niet |
 | Tekst op zijn kop | zet `MATRIX_OMGEKEERD` op `1` |
 | Blokjes vallen uit of flikkeren | voeding te zwak, of GND niet doorverbonden |
-| Extern scherm blijft zwart | staat er `GND VCC SCL SDA` op het scherm? Bij zelf bedraden: `SCL` op pin 5, `SDA` op pin 6. Het logboek zegt bij het starten `extern scherm gevonden` |
+| Extern scherm blijft zwart | staat er `GND VCC SCL SDA` op het scherm? Met draden: `SCL` op pin 5, `SDA` op pin 6. Het logboek zegt bij het starten `extern scherm gevonden` |
 | Extern scherm: sneeuw of een rare rand | zet `SCHERM_EXTERN` op `2` (0,96 inch) of `3` (1,3 inch) |
 | `geen OLED gevonden` | normaal bij een bordje zonder scherm, de rest werkt door |

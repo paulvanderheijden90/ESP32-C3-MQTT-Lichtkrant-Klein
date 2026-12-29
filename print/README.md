@@ -2,7 +2,7 @@
 
 Print voor de ESP32-C3, de levelshifter, het relais en alle aansluitingen.
 
-100 × 60 mm, 2 lagen. Alle P2000-prints hebben deze maat, met de schroefgaten op dezelfde plek: 92 × 52 mm hart op hart, 4 mm van de rand. De schakeling is gelijk aan print v1.0 van Lichtkrant Groot, alleen de opdruk is anders.
+100 × 60 mm, 2 lagen. Alle P2000-prints hebben deze maat, met de schroefgaten op dezelfde plek: 92 × 52 mm hart op hart, 4 mm van de rand.
 
 ![Aansluitschema](P2000ESP-print-v1.0-aansluitschema.png)
 
@@ -89,7 +89,7 @@ Een scherm van 0,96 inch (SSD1306, 4 pinnen, I²C) past direct op `SCHERM` en **
 
 - Het gebruikt pin 5 en 6, dezelfde als het schermpje van de C3. Je offert dus geen pinnen op. Het bordje ziet zelf welk scherm erop zit, en allebei tegelijk kan ook.
 - **Een ander scherm, bijvoorbeeld 1,3 inch (SH1106):** past niet direct op de print. Verbind het met draden van hoogstens ongeveer 20 cm en zet `SCHERM_EXTERN` op `3` in `config.h`.
-- **Zelf bedraden, bijvoorbeeld op `EXTRA PINNEN`:** `SCL` van het scherm op pin **5** en `SDA` op pin **6**. Dat is gekruist ten opzichte van het schermpje van de C3, en daardoor storen ze elkaar niet.
+- **Met draden, bijvoorbeeld op `EXTRA PINNEN`:** `SCL` van het scherm op pin **5** en `SDA` op pin **6**. Dat is gekruist ten opzichte van het schermpje van de C3, en daardoor storen ze elkaar niet.
 - De kastjes hebben geen venster voor een extern scherm.
 
 ## Waarom deze onderdelen

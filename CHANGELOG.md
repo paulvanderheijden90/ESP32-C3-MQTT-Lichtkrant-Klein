@@ -2,11 +2,10 @@
 
 ## 1.0.3 - 29 december 2026
 
-- **Zelf bedraad? Zet eerst 2 draden om:** DIN van pin 0 naar pin 21 (`TX`) en CS van pin 7 naar pin 2. Zet ook 10 kΩ tussen pin 2 en 3V3. Anders blijft de lichtkrant na deze update donker.
-- De pinnen zijn nu altijd die van print v1.0, ook bij zelf bedraden. `ZELF_BEDRAAD` is vervallen.
-- `IN/UIT 1` en `IN/UIT 2` (pin 7 en 0) werken nu ook bij zelf bedraden.
-- Een eerdere print (100 × 72 mm) werkt niet meer zonder draden om te zetten.
-- Van de achterkant van print v1.0 is de opdruk over `ZELF_BEDRAAD` weg. De schakeling is gelijk.
+- De pinnen zijn overal gelijk: DIN op 21, CS op 2 en CLK op 4. `ZELF_BEDRAAD` is vervallen.
+- **Zat DIN op pin 0 en CS op pin 7? Zet die 2 draden eerst om**, met 10 kΩ tussen pin 2 en 3V3. Anders blijft de lichtkrant donker.
+- `IN/UIT 1` en `IN/UIT 2` (pin 7 en 0) werken altijd.
+- Nieuw aansluitschema voor een breadboard, met alle onderdelen.
 
 ## 1.0.2 - 28 december 2026
 

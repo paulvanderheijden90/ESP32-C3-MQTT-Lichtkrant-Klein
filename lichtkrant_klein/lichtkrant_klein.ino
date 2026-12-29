@@ -11,7 +11,6 @@
   dit bestand   alleen de MAX7219-modules
 
   Bordjes: ESP32-C3 met 0,42" OLED of ESP32-C3 Super Mini.
-  De pinnen zijn op de print en bij zelf bedraden gelijk.
   Bibliotheken: MD_MAX72XX, WebSockets (Links2004), ArduinoJson 7, U8g2, PubSubClient
   Wifi en logins: geheim.h. De rest: config.h. Uitleg: docs/
 */
@@ -41,7 +40,7 @@ const int naad = 0;              // geen ruimte tussen de blokjes
 
 #include "lichtkrant.h"
 
-const int PIN_CLK = 4, PIN_DIN = 21, PIN_CS = 2;   // MAX7219, op de print via de 74AHCT125
+const int PIN_CLK = 4, PIN_DIN = 21, PIN_CS = 2;   // MAX7219, via de 74AHCT125
 MD_MAX72XX* mx = nullptr;        // pas in setup(): dan is het aantal modules bekend
 int helderNu = 2;                // 0 tot en met 15
 
@@ -74,7 +73,7 @@ void krantHelder(int stand) {      // 1..10 van de Pi omrekenen naar 0..15 van d
 }
 
 bool krantOpdracht(const String&, const String&) { return false; }
-void krantInfo() { logf("INFO", "MAX7219: DIN op pin %d, CS op pin %d, CLK op pin %d", PIN_DIN, PIN_CS, PIN_CLK); }
+void krantInfo() { logf("INFO", "helderheid %d", helder); }
 
 void setup() {
   lichtkrantPinnen();
