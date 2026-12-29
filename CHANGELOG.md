@@ -1,5 +1,9 @@
 # Changelog
 
+## Alleen instellingen - 29 december 2026
+
+- Nieuwe standaard voor de lichtsensor: licht boven `1000`, donker onder `700` (was `800` en `500`). Een bordje houdt na een update zijn oude grenzen. De nieuwe krijgt het door 1 keer te uploaden via USB.
+
 ## 1.0.3 - 29 december 2026
 
 - De pinnen zijn overal gelijk: DIN op 21, CS op 2 en CLK op 4. `ZELF_BEDRAAD` is vervallen.
