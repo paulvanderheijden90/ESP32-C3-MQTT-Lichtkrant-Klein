@@ -10,23 +10,19 @@
   lichtkrant.h  meldingen, wachtrij, klok, OLED en relais                    gelijk bij Klein en Groot
   dit bestand   alleen de MAX7219-modules
 
-  Bordjes: ESP32-C3 met 0,42" OLED, op de print ook ESP32-C3 Super Mini.
-  De print heeft andere pinnen dan zelf bedraad, zie ZELF_BEDRAAD in config.h.
+  Bordjes: ESP32-C3 met 0,42" OLED of ESP32-C3 Super Mini.
+  De pinnen zijn op de print en bij zelf bedraden gelijk.
   Bibliotheken: MD_MAX72XX, WebSockets (Links2004), ArduinoJson 7, U8g2, PubSubClient
   Wifi en logins: geheim.h. De rest: config.h. Uitleg: docs/
 */
 
 #define PROJECT     "Lichtkrant Klein"
-#define VERSIE      "1.0.2"       // hoger maken = alle bordjes halen hem op
+#define VERSIE      "1.0.3"       // hoger maken = alle bordjes halen hem op
 #define UPDATE_REPO "ESP32-C3-MQTT-Lichtkrant-Klein"
 
 #include <MD_MAX72xx.h>
 #include <SPI.h>
-// IN/UIT 1 en 2 zitten alleen op de print. Zelf bedraad zijn pin 7 en 0 van de MAX7219-modules.
-// Bij het compileren (#if) telt zelfBedraad als 0, dus de code zit er altijd in. Het bordje kijkt
-// daarna zelf naar zijn bewaarde instelling.
-extern int zelfBedraad;
-#define HEEFT_INUIT (zelfBedraad == 0)
+#define HEEFT_INUIT 1
 #include "algemeen.h"
 
 #define KRANT_BLOK  8            // een blokje is 8 x 8
@@ -34,7 +30,6 @@ extern int zelfBedraad;
 #define KRANT_KLOK  4            // klok op de laatste 4 blokjes
 #define KRANT_MAX   (32 * 8)
 
-GETAL(zelfBedraad, ZELF_BEDRAAD,    0, 1)   // standaard 1: wat al werkt, blijft na een update werken
 GETAL(modules,    MATRIX_MODULES,   4, 32)
 GETAL(omgekeerd,  MATRIX_OMGEKEERD, 0, 1)
 GETAL(klokAan,    MATRIX_KLOK,      0, 1)
@@ -46,7 +41,7 @@ const int naad = 0;              // geen ruimte tussen de blokjes
 
 #include "lichtkrant.h"
 
-const int PIN_CLK = 4;           // DIN en CS hangen af van de print, zie setup()
+const int PIN_CLK = 4, PIN_DIN = 21, PIN_CS = 2;   // MAX7219, op de print via de 74AHCT125
 MD_MAX72XX* mx = nullptr;        // pas in setup(): dan is het aantal modules bekend
 int helderNu = 2;                // 0 tot en met 15
 
@@ -79,14 +74,13 @@ void krantHelder(int stand) {      // 1..10 van de Pi omrekenen naar 0..15 van d
 }
 
 bool krantOpdracht(const String&, const String&) { return false; }
-void krantInfo() { logf("INFO", zelfBedraad ? "zelf bedraad of eerdere print" : "print v1.0"); }
+void krantInfo() { logf("INFO", "MAX7219: DIN op pin %d, CS op pin %d, CLK op pin %d", PIN_DIN, PIN_CS, PIN_CLK); }
 
 void setup() {
   lichtkrantPinnen();
   helderNu = helder;
   algemeenMonitor();
-  const int pinData = zelfBedraad ? 0 : 21, pinCs = zelfBedraad ? 7 : 2;
-  mx = new MD_MAX72XX(MD_MAX72XX::FC16_HW, pinData, PIN_CLK, pinCs, modules);
+  mx = new MD_MAX72XX(MD_MAX72XX::FC16_HW, PIN_DIN, PIN_CLK, PIN_CS, modules);
   if (!mx->begin()) logf("START", "FOUT: te weinig geheugen voor %d modules", modules);
   krantAan(true);
   mx->clear();

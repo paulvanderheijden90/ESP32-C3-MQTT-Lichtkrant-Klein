@@ -10,10 +10,6 @@ Print voor de ESP32-C3, de levelshifter, het relais en alle aansluitingen.
 
 > **Nog niet gemaakt en getest.** Met de computer gecontroleerd: geen open verbindingen of kortsluitingen, en de schakeling is nagelopen. Print eerst `P2000ESP-print-v1.0-ware-grootte.pdf` op 100% en leg je onderdelen erop. Bestel daarna het kleinste aantal.
 
-## Eerst instellen
-
-Zet `ZELF_BEDRAAD` op `0` in `config.h` en upload 1 keer via USB. De opdracht `info` laat daarna `print v1.0` zien. Het bordje onthoudt dit, ook na een update. Zonder deze instelling blijft de lichtkrant donker.
-
 ## Bestanden
 
 | Bestand | Waarvoor |

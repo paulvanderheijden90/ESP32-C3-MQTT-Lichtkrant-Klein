@@ -2,7 +2,7 @@
 
 Kleine P2000-lichtkrant met MAX7219-modules op een ESP32-C3 met 0,42"-OLED of een ESP32-C3 Super Mini. Krijgt de meldingen van [Rpi-P2000-home](https://github.com/paulvanderheijden90/Rpi-P2000-home) (privé).
 
-**Versie 1.0.2** · verbindingscode 1.0.2
+**Versie 1.0.3** · verbindingscode 1.0.2
 
 ![Lichtkrant](behuizing/img/lichtkrant.png)
 
@@ -18,8 +18,6 @@ Er past **één** ESP op, met de USB naar de rand:
 | --- | --- | --- |
 | A | ESP32-C3 met 0,42" OLED | J1 en J2 |
 | B | ESP32-C3 Super Mini | J12 en J13 |
-
-Zet `ZELF_BEDRAAD` op `0` in `config.h` en upload 1 keer via USB.
 
 ## Documentatie
 
@@ -38,7 +36,7 @@ Zet `ZELF_BEDRAAD` op `0` in `config.h` en upload 1 keer via USB.
 1. Installeer in de Arduino IDE **esp32** van Espressif, versie 3.3 of hoger. Kies het bord *ESP32C3 Dev Module*.
 2. Zet **USB CDC On Boot** op *Enabled*. Zet **Partition Scheme** op *Huge APP (3MB No OTA/1MB SPIFFS)*, anders krijg je de fout `Sketch too big`. Updates via wifi blijven werken: de map heeft een eigen indeling (`partitions.csv`).
 3. Installeer de bibliotheken **MD_MAX72XX**, **WebSockets** (Markus Sattler), **ArduinoJson** (7), **U8g2** en **PubSubClient** (Nick O'Leary).
-4. Kopieer `lichtkrant_klein/geheim.example.h` naar `lichtkrant_klein/geheim.h` en vul de regels met `<<<` in: wifi, logins, ntfy-kanaal en een eigen naam bij `APPARAAT`. Kijk daarna of `config.h` klopt voor dit bordje. Heb je print v1.0 (100 × 60 mm), zet dan `ZELF_BEDRAAD` op `0`.
+4. Kopieer `lichtkrant_klein/geheim.example.h` naar `lichtkrant_klein/geheim.h` en vul de regels met `<<<` in: wifi, logins, ntfy-kanaal en een eigen naam bij `APPARAAT`. Kijk daarna of `config.h` klopt voor dit bordje.
 5. Haal eerst jumper JP1 van de print, of zonder print de voeding los. Steek dan pas de USB-kabel in.
 6. Klik op *Verify* en daarna op *Upload*. Lukt dat niet: houd **BOOT** vast, druk op **RESET**, laat **BOOT** los en probeer opnieuw.
 7. Haal USB los, zet JP1 terug en zet de voeding aan. LED 1 en LED 2 horen allebei te branden.

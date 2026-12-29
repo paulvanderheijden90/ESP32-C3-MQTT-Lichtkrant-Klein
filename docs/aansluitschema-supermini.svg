@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1270" height="880" viewBox="0 0 1270 880" font-family="DejaVu Sans, Arial"><rect width="1270" height="880" fill="#fff"/>
 <text x="40" y="44" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">Lichtkrant Klein - aansluitschema ESP32-C3 Super Mini, zonder print</text>
 <text x="40" y="68" font-size="14" fill="#57606a" text-anchor="start" font-weight="400">Bordje van boven gezien: chip naar je toe, USB naar boven. Vergelijk de cijfers met je eigen bordje.</text>
-<path d="M500 338H215V108H985V330H1030" stroke="#1f77b4" stroke-width="3" fill="none"/>
 <rect x="500" y="165" width="200" height="530" rx="12" fill="#e8f1fc" stroke="#1f5fa8" stroke-width="2"/>
 <rect x="570" y="146" width="60" height="42" rx="5" fill="#c9ced6" stroke="#777" stroke-width="2"/>
 <text x="600" y="172" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="700">USB</text>
@@ -50,8 +49,15 @@
 <text x="760" y="343" font-size="14" fill="#e67e00" text-anchor="start" font-weight="700">3V3 naar LDR en scherm</text>
 <rect x="1030" y="290" width="200" height="410" rx="10" fill="#26292e" stroke="none" stroke-width="2"/>
 <path d="M706 402H1030" stroke="#1f77b4" stroke-width="3" fill="none"/>
-<path d="M706 658H1030" stroke="#1f77b4" stroke-width="3" fill="none"/>
-<text x="1042" y="335" font-size="15" fill="#fff" text-anchor="start" font-weight="400">CS</text>
+<path d="M494 658H470V716H1000V658H1030" stroke="#1f77b4" stroke-width="3" fill="none"/>
+<path d="M706 530H1030" stroke="#1f77b4" stroke-width="3" fill="none"/>
+<circle cx="990" cy="530" r="5" fill="#222"/>
+<path d="M990 530V546" stroke="#222" stroke-width="3" fill="none"/>
+<rect x="980" y="546" width="20" height="42" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="972" y="570" font-size="13" fill="#1f2328" text-anchor="end">10 kΩ</text>
+<path d="M990 588V602" stroke="#e67e00" stroke-width="3" fill="none"/>
+<text x="990" y="619" font-size="14" fill="#e67e00" text-anchor="middle" font-weight="700">3V3</text>
+<text x="1042" y="535" font-size="15" fill="#fff" text-anchor="start" font-weight="400">CS</text>
 <text x="1042" y="407" font-size="15" fill="#fff" text-anchor="start" font-weight="400">CLK</text>
 <text x="1042" y="663" font-size="15" fill="#fff" text-anchor="start" font-weight="400">DIN</text>
 <text x="1130" y="500" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">12 × MAX7219</text>
@@ -69,14 +75,14 @@
 <text x="918" y="471" font-size="14" fill="#e67e00" text-anchor="start" font-weight="700">3V3</text>
 <circle cx="855" cy="466" r="25" fill="#fff7d6" stroke="#222" stroke-width="2"/>
 <text x="855" y="471" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="700">LDR</text>
-<path d="M795 466V482" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M795 466V474" stroke="#222" stroke-width="3" fill="none"/>
 <circle cx="795" cy="466" r="5" fill="#222"/>
-<rect x="785" y="482" width="20" height="42" rx="0" fill="#fff" stroke="#222" stroke-width="2"/>
-<path d="M795 524V536" stroke="#222" stroke-width="3" fill="none"/>
-<path d="M782 536H808" stroke="#222" stroke-width="2.5" fill="none"/>
-<path d="M787 541H803" stroke="#222" stroke-width="2.5" fill="none"/>
-<path d="M792 546H798" stroke="#222" stroke-width="2.5" fill="none"/>
-<text x="815" y="508" font-size="13" fill="#1f2328" text-anchor="start" font-weight="400">10 kΩ</text>
+<rect x="785" y="474" width="20" height="26" rx="0" fill="#fff" stroke="#222" stroke-width="2"/>
+<path d="M795 500V506" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M782 506H808" stroke="#222" stroke-width="2.5" fill="none"/>
+<path d="M787 511H803" stroke="#222" stroke-width="2.5" fill="none"/>
+<path d="M792 516H798" stroke="#222" stroke-width="2.5" fill="none"/>
+<text x="777" y="493" font-size="13" fill="#1f2328" text-anchor="end" font-weight="400">10 kΩ</text>
 <path d="M706 594H786" stroke="#1f77b4" stroke-width="3" fill="none"/>
 <rect x="786" y="584" width="70" height="20" rx="0" fill="#fff" stroke="#222" stroke-width="2"/>
 <path d="M856 594H891" stroke="#222" stroke-width="3" fill="none"/>
@@ -131,10 +137,10 @@
 <text x="162" y="543" font-size="13" fill="#1f2328" text-anchor="end" font-weight="400">lamp of zoemer</text>
 <text x="486" y="407" font-size="12" fill="#57606a" text-anchor="end" font-weight="400">vrij laten (led op het bordje)</text>
 <text x="486" y="471" font-size="12" fill="#57606a" text-anchor="end" font-weight="400">vrij laten (BOOT-knop)</text>
-<text x="486" y="663" font-size="12" fill="#57606a" text-anchor="end" font-weight="400">vrij</text>
-<text x="714" y="535" font-size="12" fill="#57606a" text-anchor="start" font-weight="400">vrij laten</text>
+<text x="486" y="343" font-size="12" fill="#57606a" text-anchor="end" font-weight="400">vrij, of IN/UIT 1</text>
+<text x="714" y="663" font-size="12" fill="#57606a" text-anchor="start" font-weight="400">vrij, of IN/UIT 2</text>
 <rect x="40" y="742" width="560" height="112" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1"/>
-<text x="55" y="772" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400">ZELF_BEDRAAD blijft 1 in config.h. Dezelfde pinnen als de C3 met OLED.</text>
+<text x="55" y="772" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400">Dezelfde pinnen als op de print en bij de C3 met OLED.</text>
 <text x="55" y="801" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400">Leds: lange poot aan de weerstand, korte poot aan GND.</text>
 <text x="55" y="830" font-size="14" fill="#1f2328" text-anchor="start" font-weight="400">Scherm: SCL op 5, SDA op 6. Verbind naam met naam.</text>
 <rect x="630" y="742" width="600" height="112" rx="8" fill="#fff4f4" stroke="#d62728" stroke-width="1"/>
