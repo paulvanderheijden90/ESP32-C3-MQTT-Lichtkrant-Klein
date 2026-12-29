@@ -1,4 +1,6 @@
-# ESP32-C3 MQTT Lichtkrant Klein
+# OUD - ESP32-C3 MQTT Lichtkrant Klein
+
+> **Deze repo is oud en wordt niet meer bijgewerkt.** Gebruik [ESP32-C3-MQTT-P2000LICHTKRANT](https://github.com/paulvanderheijden90/ESP32-C3-MQTT-P2000LICHTKRANT) en kies daar `KLEIN`.
 
 Kleine P2000-lichtkrant met MAX7219-modules op een ESP32-C3 met 0,42"-OLED of een ESP32-C3 Super Mini. Krijgt de meldingen van [Rpi-P2000-home](https://github.com/paulvanderheijden90/Rpi-P2000-home) (privé).
 
